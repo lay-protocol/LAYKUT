@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LAYCUT — Studio & Project Hub</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- หน้าจอ Login / Register -->
+  <main id="authView" class="auth-container">
+    <div class="auth-card">
+      <div class="brand-logo">LAYCUT</div>
+      <p class="brand-sub">Pro Web Video Editor • 4K Studio</p>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">เข้าสู่ระบบ</button>
+        <button id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')">สมัครสมาชิก</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div id="nameFieldGroup" class="input-group hidden">
+          <label>ชื่อโปรไฟล์ (Display Name)</label>
+          <input type="text" id="authName" placeholder="เช่น LAY Studio" />
+        </div>
+        <div class="input-group">
+          <label>อีเมลหรือชื่อผู้ใช้</label>
+          <input type="text" id="authUser" required placeholder="กรอกอีเมลหรือชื่อผู้ใช้" />
+        </div>
+        <div class="input-group">
+          <label>รหัสผ่าน</label>
+          <input type="password" id="authPass" required placeholder="••••••••" />
+        </div>
+        <p id="authError" class="error-msg"></p>
+        <button type="submit" id="authSubmitBtn" class="btn-primary full-width">เข้าสู่ระบบ</button>
+      </form>
+
+      <div class="divider"><span>หรือ</span></div>
+
+      <button type="button" class="btn-guest full-width" onclick="loginAsGuest()">
+        ⚡ ใช้งานทันทีแบบผู้เยี่ยมชม (Guest)
+      </button>
+    </div>
+  </main>
+
+  <!-- หน้าจอคลังโปรเจกต์ (Dashboard) -->
+  <section id="dashboardView" class="dashboard-container hidden">
+    <header class="top-bar">
+      <div class="brand-logo small">LAYCUT</div>
+      <div class="user-menu">
+        <div class="user-badge">
+          <span class="avatar" id="userAvatar">L</span>
+          <span id="userDisplayName">User</span>
+        </div>
+        <button class="btn-outline" onclick="logoutUser()">ออกจากระบบ</button>
+      </div>
+    </header>
+
+    <div class="dashboard-content">
+      <!-- ปุ่มสร้างโปรเจกต์ใหม่สไตล์ CapCut -->
+      <div class="hero-create" onclick="openNewProjectModal()">
+        <div class="plus-circle">+</div>
+        <h2>สร้างโปรเจกต์ใหม่</h2>
+        <p>รองรับไทม์ไลน์หลายแทร็ก, Keyframe, Chroma Key และส่งออกสูงสุด 4K 60fps</p>
+      </div>
+
+      <div class="section-header">
+        <h3>โปรเจกต์ของคุณ (<span id="projectCount">0</span>)</h3>
+        <div class="section-actions">
+          <label class="btn-outline small-btn">
+            นำเข้าไฟล์โปรเจกต์ (.json)
+            <input type="file" accept=".json" hidden onchange="importProjectFile(event)" />
+          </label>
+        </div>
+      </div>
+
+      <div id="projectGrid" class="project-grid"></div>
+    </div>
+  </section>
+
+  <!-- หน้าต่างตั้งค่าโปรเจกต์ใหม่ (Modal) -->
+  <div id="newProjectModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>ตั้งค่าโปรเจกต์ใหม่</h3>
+      <div class="input-group">
+        <label>ชื่อโปรเจกต์</label>
+        <input type="text" id="projNameInput" value="โปรเจกต์ใหม่ของฉัน" />
+      </div>
+      <div class="input-group">
+        <label>สัดส่วนวิดีโอ (Aspect Ratio)</label>
+        <div class="ratio-selector" id="ratioSelector">
+          <button type="button" class="ratio-btn active" data-ratio="9:16" onclick="selectRatio(this)">9:16<br><small>TikTok / Reels</small></button>
+          <button type="button" class="ratio-btn" data-ratio="16:9" onclick="selectRatio(this)">16:9<br><small>YouTube</small></button>
+          <button type="button" class="ratio-btn" data-ratio="1:1" onclick="selectRatio(this)">1:1<br><small>Square</small></button>
+          <button type="button" class="ratio-btn" data-ratio="4:3" onclick="selectRatio(this)">4:3<br><small>Classic</small></button>
+        </div>
+      </div>
+      <div class="input-group">
+        <label>เฟรมเรตเริ่มต้น (FPS)</label>
+        <select id="projFpsInput">
+          <option value="30">30 FPS (มาตรฐาน)</option>
+          <option value="60" selected>60 FPS (ลื่นไหล / ไฮไลต์)</option>
+          <option value="24">24 FPS (ภาพยนตร์)</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" onclick="closeNewProjectModal()">ยกเลิก</button>
+        <button type="button" class="btn-primary" onclick="createNewProject()">เริ่มตัดต่อ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
